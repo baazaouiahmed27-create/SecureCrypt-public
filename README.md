@@ -40,7 +40,7 @@ Feature details differ by platform. See [iOS parity](docs/ios/PARITY.md) and [de
 desktop/build/install/securecrypt/bin/securecrypt
 ```
 
-**iOS from Windows** (WSL Ubuntu 24.04, Swift, `usbipd-win`, an Apple ID and `Xcode.xip`): connect the iPhone and run `RUN_IPHONE.bat`. It uses [xtool](https://github.com/xtool-org/xtool) and stops some Apple services on Windows while it runs; `RUN_IPHONE.bat restore` gives the iPhone back. Read the script before running it.
+**iOS:** the Swift package can be tested on a platform with Swift installed. Installing the app on a physical device is not currently documented or verified in this repository.
 
 **iOS core tests:**
 
