@@ -11,9 +11,9 @@
 
 | المنصة | المجلد | الحالة |
 |---|---|---|
-| أندرويد (8.0 فأعلى) | [`app/`](app) | التطبيق الأساسي. ابنِه بنفسك؛ لا يوجد APK منشور |
+| أندرويد (8.0 فأعلى) | [`app/`](app) | التطبيق الأساسي. ملف APK المبني متوفر في [الإصدارات](https://github.com/baazaouiahmed27-create/SecureCrypt-public/releases) |
 | الحاسوب (Windows وLinux وmacOS) | [`desktop/`](desktop) | سطر أوامر ونافذة بسيطة |
-| iOS (16 فأعلى) | [`ios/`](ios) | **تجريبي.** بُني واختُبر على iPhone فعلي |
+| iOS (16 فأعلى) | [`ios/`](ios) | **تجريبي.** ملف IPA المبني متوفر في [الإصدارات](https://github.com/baazaouiahmed27-create/SecureCrypt-public/releases)، وقد اختُبر على iPhone فعلي |
 
 ## التنزيلات
 

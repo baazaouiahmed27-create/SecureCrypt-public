@@ -11,9 +11,9 @@ Offline file and text encryption with steganography, for Android, desktop and iO
 
 | Platform | Code | Status |
 |---|---|---|
-| Android (8.0+) | [`app/`](app) | Main app. Build it yourself; no APK is published |
+| Android (8.0+) | [`app/`](app) | Main app. Built APK is available in [Releases](https://github.com/baazaouiahmed27-create/SecureCrypt-public/releases) |
 | Desktop (Windows, Linux, macOS) | [`desktop/`](desktop) | CLI and a small Swing window |
-| iOS (16+) | [`ios/`](ios) | **Experimental.** Built and tested on a physical iPhone |
+| iOS (16+) | [`ios/`](ios) | **Experimental.** Built IPA is available in [Releases](https://github.com/baazaouiahmed27-create/SecureCrypt-public/releases); tested on a physical iPhone |
 
 ## Downloads
 
