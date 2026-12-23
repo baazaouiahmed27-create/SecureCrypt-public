@@ -1,0 +1,52 @@
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Computed 128 initial states...
+Computed 256 initial states...
+Computed 512 initial states...
+Computed 1024 initial states...
+Computed 2048 initial states...
+Computed 4096 initial states...
+Computed 8192 initial states...
+Computed 16384 initial states...
+Error: Invariant DecryptorSafe is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ out = <<>>
+/\ pos = 0
+/\ encI = 0
+/\ st = "run"
+/\ encLog = <<>>
+/\ encSt = "run"
+/\ L = [A |-> 2, B |-> 1]
+/\ M = 1
+/\ seq = <<[key |-> "A", idx |-> 0, fin |-> FALSE, pt |-> <<"A", 0>>]>>
+
+State 2: <DecStep line 30, col 3 to line 40, col 49 of module SCF5Stream>
+/\ out = <<<<"A", 0>>>>
+/\ pos = 1
+/\ encI = 0
+/\ st = "run"
+/\ encLog = <<>>
+/\ encSt = "run"
+/\ L = [A |-> 2, B |-> 1]
+/\ M = 1
+/\ seq = <<[key |-> "A", idx |-> 0, fin |-> FALSE, pt |-> <<"A", 0>>]>>
+
+State 3: <DecStep line 30, col 3 to line 40, col 49 of module SCF5Stream>
+/\ out = <<<<"A", 0>>>>
+/\ pos = 1
+/\ encI = 0
+/\ st = "accepted"
+/\ encLog = <<>>
+/\ encSt = "run"
+/\ L = [A |-> 2, B |-> 1]
+/\ M = 1
+/\ seq = <<[key |-> "A", idx |-> 0, fin |-> FALSE, pt |-> <<"A", 0>>]>>
+
+73812 states generated, 71342 distinct states found, 44335 states left on queue.
+The depth of the complete state graph search is 3.
+The average outdegree of the complete state graph is 2 (minimum is 0, the maximum 2 and the 95th percentile is 2).

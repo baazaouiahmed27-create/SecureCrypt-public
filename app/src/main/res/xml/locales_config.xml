@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- يتيح لأندرويد 13+ عرض لغات التطبيق في إعدادات النظام ▸ اللغات ▸ لغات التطبيقات،
+     بالإضافة إلى منتقي اللغة داخل التطبيق (تبويب أدوات) الذي يعمل من أندرويد 8. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="ar" />
+    <locale android:name="en" />
+    <locale android:name="fr" />
+    <locale android:name="es" />
+    <locale android:name="de" />
+    <locale android:name="tr" />
+    <locale android:name="ru" />
+    <locale android:name="pt-BR" />
+    <locale android:name="id" />
+    <locale android:name="hi" />
+</locale-config>

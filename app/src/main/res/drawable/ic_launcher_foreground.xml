@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- قفل جسمه صورة (جبال + شمس): يرمز للتشفير والإخفاء داخل الصور. كل الرسم داخل منطقة الأمان (قطر 66dp). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- جسم القفل -->
+    <path android:pathData="M34,62 a8,8 0 0,1 8,-8 h24 a8,8 0 0,1 8,8 v14 a8,8 0 0,1 -8,8 h-24 a8,8 0 0,1 -8,-8 z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="54"
+                android:endX="0"
+                android:endY="84">
+                <item android:offset="0" android:color="#FFFFFFFF" />
+                <item android:offset="1" android:color="#FFD9E1FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- جبال "الصورة" مقصوصة بحدود الجسم -->
+    <group>
+        <clip-path android:pathData="M34,62 a8,8 0 0,1 8,-8 h24 a8,8 0 0,1 8,8 v14 a8,8 0 0,1 -8,8 h-24 a8,8 0 0,1 -8,-8 z" />
+        <path
+            android:fillColor="#A69FB3FF"
+            android:pathData="M30,86 L30,80 L45,66 L54,75 L63,62 L78,78 L78,86 Z" />
+        <path
+            android:fillColor="#8C7C93F2"
+            android:pathData="M30,86 L30,83 L40,74 L47,80 L56,70 L78,84 L78,86 Z" />
+    </group>
+
+    <!-- العروة -->
+    <path
+        android:pathData="M42,54 V44 a12,12 0 0,1 24,0 V54"
+        android:strokeColor="#FFAEBFFF"
+        android:strokeWidth="6.5"
+        android:strokeLineCap="round" />
+
+    <!-- الشمس -->
+    <path
+        android:fillColor="#FF4FD1C5"
+        android:pathData="M63.3,61 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0 z" />
+
+    <!-- ثقب المفتاح -->
+    <path
+        android:fillColor="#FF16215E"
+        android:pathData="M49.4,66 a4.6,4.6 0 1,0 9.2,0 a4.6,4.6 0 1,0 -9.2,0 z" />
+    <path
+        android:fillColor="#FF16215E"
+        android:pathData="M51.6,67 h4.8 l1.2,8 a1.6,1.6 0 0,1 -1.6,1.8 h-4 a1.6,1.6 0 0,1 -1.6,-1.8 z" />
+</vector>

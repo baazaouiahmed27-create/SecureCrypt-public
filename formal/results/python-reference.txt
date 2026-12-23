@@ -1,0 +1,5 @@
+OK  sym-empty 
+OK  x25519-multichunk 
+OK  password-1000-iter 
+OK  signed-sym (signed by 2543b92f…)
+4 vectors verified by independent Python implementation

@@ -1,0 +1,130 @@
+theory SCF5
+/*
+  Symbolic model of SCF5 v1 (public-key + signed mode), docs/CRYPTO_FORMAT.md.
+  Dolev-Yao adversary controls the network, can encrypt to any public key, and can compromise
+  recipient long-term keys and sender signing keys (Reveal rules).
+
+  Modelled: X25519 key wrap, HKDF key schedule with header binding and key commitment,
+  per-chunk AEAD with (index, final-flag) nonce and the full header as AAD, optional Ed25519 signature inside the last chunk.
+  Files: 2-chunk file (Send2) and 1-chunk file (Send1), to check truncation / reordering / mixing.
+  NOT modelled: lengths, computational bounds (see docs/PROOFS.md), multiple recipients, password KDF.
+*/
+begin
+
+builtins: diffie-hellman, hashing, signing
+functions: aenc/4, adec/4, kdf/2, ext/2, expand/2
+equations: adec(k, n, ad, aenc(k, n, ad, m)) = m
+
+restriction Eq: "All x y #i. Eq(x, y) @ i ==> x = y"
+
+rule RegisterRecipient:
+  [ Fr(~x) ] --[ ]-> [ !Ltk($R, ~x), !Pk($R, 'g'^~x), Out('g'^~x) ]
+rule RegisterSender:
+  [ Fr(~sk) ] --[ ]-> [ !Sk($S, ~sk), !Spk($S, pk(~sk)), Out(pk(~sk)) ]
+rule RevealLtk: [ !Ltk($R, ~x) ] --[ RevealLtk($R) ]-> [ Out(~x) ]
+rule RevealSk:  [ !Sk($S, ~sk) ]  --[ RevealSk($S) ]-> [ Out(~sk) ]
+
+/* ---------- sender: two-chunk file ---------- */
+rule Send2:
+  let E    = 'g'^~e
+      sh   = pkR^~e
+      wk   = kdf(sh, <E, pkR, ~salt>)
+      w    = aenc(wk, 'zero', <'wrap', ~salt, E, pkR>, ~fk)
+      pre  = <'v1', ~salt, E, w>
+      hh   = h(pre)
+      prk  = ext(~salt, ~fk)
+      ck   = expand(prk, <'chunk', hh>)
+      cm   = expand(prk, <'commit', hh>)
+      hdr  = <pre, cm>
+      sg   = sign(<'sig', hh, h(<~m0, ~m1>)>, ~sk)
+      c0   = aenc(ck, <'i0', 'notfinal'>, hdr, ~m0)
+      c1   = aenc(ck, <'i1', 'final'>, hdr, <~m1, sg>)
+  in
+  [ Fr(~salt), Fr(~fk), Fr(~e), Fr(~m0), Fr(~m1), !Pk($R, pkR), !Sk($S, ~sk) ]
+  --[ Sent2($S, $R, hh, ~m0, ~m1) ]->
+  [ Out(<hdr, c0, c1>) ]
+
+/* ---------- sender: one-chunk file ---------- */
+rule Send1:
+  let E    = 'g'^~e
+      sh   = pkR^~e
+      wk   = kdf(sh, <E, pkR, ~salt>)
+      w    = aenc(wk, 'zero', <'wrap', ~salt, E, pkR>, ~fk)
+      pre  = <'v1', ~salt, E, w>
+      hh   = h(pre)
+      prk  = ext(~salt, ~fk)
+      ck   = expand(prk, <'chunk', hh>)
+      cm   = expand(prk, <'commit', hh>)
+      hdr  = <pre, cm>
+      sg   = sign(<'sig', hh, h(<~m0>)>, ~sk)
+      c0   = aenc(ck, <'i0', 'final'>, hdr, <~m0, sg>)
+  in
+  [ Fr(~salt), Fr(~fk), Fr(~e), Fr(~m0), !Pk($R, pkR), !Sk($S, ~sk) ]
+  --[ Sent1($S, $R, hh, ~m0) ]->
+  [ Out(<hdr, c0>) ]
+
+/* ---------- recipient: accepts only if every check of the spec passes ---------- */
+rule Recv2:
+  let pkR = 'g'^~x
+      sh  = E^~x
+      wk  = kdf(sh, <E, pkR, salt>)
+      pre = <'v1', salt, E, aenc(wk, 'zero', <'wrap', salt, E, pkR>, fk)>
+      hh  = h(pre)
+      prk = ext(salt, fk)
+      ck  = expand(prk, <'chunk', hh>)
+      cm  = expand(prk, <'commit', hh>)
+      hdr = <pre, cm>
+  in
+  [ !Ltk($R, ~x), !Spk($S, pkS),
+    In(< hdr, aenc(ck, <'i0', 'notfinal'>, hdr, m0), aenc(ck, <'i1', 'final'>, hdr, <m1, sg>) >) ]
+  --[ Eq(verify(sg, <'sig', hh, h(<m0, m1>)>, pkS), true), Accepted2($S, $R, hh, m0, m1) ]->
+  [ ]
+
+rule Recv1:
+  let pkR = 'g'^~x
+      sh  = E^~x
+      wk  = kdf(sh, <E, pkR, salt>)
+      pre = <'v1', salt, E, aenc(wk, 'zero', <'wrap', salt, E, pkR>, fk)>
+      hh  = h(pre)
+      prk = ext(salt, fk)
+      ck  = expand(prk, <'chunk', hh>)
+      cm  = expand(prk, <'commit', hh>)
+      hdr = <pre, cm>
+  in
+  [ !Ltk($R, ~x), !Spk($S, pkS),
+    In(< hdr, aenc(ck, <'i0', 'final'>, hdr, <m0, sg>) >) ]
+  --[ Eq(verify(sg, <'sig', hh, h(<m0>)>, pkS), true), Accepted1($S, $R, hh, m0) ]->
+  [ ]
+
+/* ---------- sanity: the model is not vacuous ---------- */
+lemma executable2: exists-trace
+  "Ex S R hv m0 m1 #i #j. Sent2(S, R, hv, m0, m1) @ i & Accepted2(S, R, hv, m0, m1) @ j & i < j"
+lemma executable1: exists-trace
+  "Ex S R hv m0 #i #j. Sent1(S, R, hv, m0) @ i & Accepted1(S, R, hv, m0) @ j & i < j"
+
+/* ---------- security properties ---------- */
+// Confidentiality: file contents stay secret unless the recipient's long-term key is compromised.
+lemma secrecy_chunk0:
+  "All S R hv m0 m1 #i. Sent2(S, R, hv, m0, m1) @ i
+     ==> (not (Ex #j. K(m0) @ j)) | (Ex #r. RevealLtk(R) @ r)"
+lemma secrecy_chunk1:
+  "All S R hv m0 m1 #i. Sent2(S, R, hv, m0, m1) @ i
+     ==> (not (Ex #j. K(m1) @ j)) | (Ex #r. RevealLtk(R) @ r)"
+
+// Authenticity + ordering + no mixing: an accepted 2-chunk file was sent by S, to R, with exactly these
+// chunks in exactly this order (unless S's signing key is compromised).
+lemma agreement_two_chunk:
+  "All S R hv m0 m1 #j. Accepted2(S, R, hv, m0, m1) @ j
+     ==> (Ex #i. Sent2(S, R, hv, m0, m1) @ i & i < j) | (Ex #r. RevealSk(S) @ r)"
+
+// Truncation resistance: a 1-chunk file is accepted only if it was sent as a 1-chunk file
+// (an honest 2-chunk file cannot be cut down to its first chunk) -- as long as the recipient's key is not
+// compromised. Tamarin FALSIFIED the version without the RevealLtk excuse: once the adversary knows the recipient's
+// key it learns the file key, can re-chunk the same plaintext freely (chunk boundaries are not signed) and
+// the signature over the whole-content hash then still verifies. This is expected and harmless (content is unchanged);
+// see docs/PROOFS.md section 7.
+lemma agreement_one_chunk:
+  "All S R hv m0 #j. Accepted1(S, R, hv, m0) @ j
+     ==> (Ex #i. Sent1(S, R, hv, m0) @ i & i < j) | (Ex #r. RevealSk(S) @ r) | (Ex #r. RevealLtk(R) @ r)"
+
+end

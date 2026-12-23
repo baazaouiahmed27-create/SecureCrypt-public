@@ -1,0 +1,5 @@
+version: 1
+bundleID: com.ahmed.securecrypt
+product: SecureCryptApp
+infoPath: Info.plist
+iconPath: AppIcon.png

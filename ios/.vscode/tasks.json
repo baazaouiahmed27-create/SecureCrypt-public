@@ -1,0 +1,2 @@
+{ "version": "2.0.0", "tasks": [ { "label": "Build and install on iPhone", "type": "shell", "command": "xtool dev",
+  "group": { "kind": "build", "isDefault": true }, "problemMatcher": [] } ] }

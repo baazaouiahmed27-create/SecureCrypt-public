@@ -1,0 +1,14 @@
+summary of summaries:
+
+analyzed: scf5.spthy
+
+  processing time: 64.49s
+  
+  executable2 (exists-trace): verified (12 steps)
+  executable1 (exists-trace): verified (11 steps)
+  secrecy_chunk0 (all-traces): verified (13 steps)
+  secrecy_chunk1 (all-traces): verified (13 steps)
+  agreement_two_chunk (all-traces): verified (72 steps)
+  agreement_one_chunk (all-traces): verified (53 steps)
+
+==============================================================================
