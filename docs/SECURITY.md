@@ -17,6 +17,8 @@
 ## Device verification
 The Android and iOS applications have been built and tested on physical devices. File exchange between Android and iOS was tested successfully with no known interoperability issues. This is an integration test result, not an independent security audit.
 
+The built artifacts are published in the [GitHub Releases](https://github.com/baazaouiahmed27-create/SecureCrypt-public/releases) section, including an Android APK, an unsigned iOS IPA, and SHA-256 checksums.
+
 ## Known limitations (carried over and still true)
 STG3 steganography is not steganographically secure (custom permutation, fixed salt, PNG/LSB); no multi-device key backup protocol; no post-quantum KEM; file length and the number/type of recipients are visible; without the signature flag there is no sender authentication; plaintext written before the final check must be treated as untrusted (use `Scf5Files`).
 

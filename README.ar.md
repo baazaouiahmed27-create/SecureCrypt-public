@@ -15,6 +15,16 @@
 | الحاسوب (Windows وLinux وmacOS) | [`desktop/`](desktop) | سطر أوامر ونافذة بسيطة |
 | iOS (16 فأعلى) | [`ios/`](ios) | **تجريبي.** بُني واختُبر على iPhone فعلي |
 
+## التنزيلات
+
+التطبيقان المبنيان لنظامي Android وiOS متوفران في [آخر إصدار على GitHub](https://github.com/baazaouiahmed27-create/SecureCrypt-public/releases/latest):
+
+- تطبيق Android بصيغة APK: [`SecureCrypt-3.0.0-core.8-android.apk`](https://github.com/baazaouiahmed27-create/SecureCrypt-public/releases/download/v3.0.0-core.8/SecureCrypt-3.0.0-core.8-android.apk)
+- تطبيق iOS بصيغة IPA غير موقعة: [`SecureCrypt-3.0.0-core.8-ios-unsigned.ipa`](https://github.com/baazaouiahmed27-create/SecureCrypt-public/releases/download/v3.0.0-core.8/SecureCrypt-3.0.0-core.8-ios-unsigned.ipa)
+- ملفات التحقق: [`SHA256SUMS.txt`](https://github.com/baazaouiahmed27-create/SecureCrypt-public/releases/download/v3.0.0-core.8/SHA256SUMS.txt)
+
+حزمة iOS غير موقعة، وتحتاج إلى طريقة التوقيع والتثبيت المناسبة للجهاز المستهدف.
+
 ## الميزات
 
 - تشفير النصوص والملفات بكلمة سر أو مفتاح سري أو مفتاح عام (X25519).
