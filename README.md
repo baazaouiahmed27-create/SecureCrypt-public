@@ -13,7 +13,7 @@ Offline file and text encryption with steganography, for Android, desktop and iO
 |---|---|---|
 | Android (8.0+) | [`app/`](app) | Main app. Build it yourself; no APK is published |
 | Desktop (Windows, Linux, macOS) | [`desktop/`](desktop) | CLI and a small Swing window |
-| iOS (16+) | [`ios/`](ios) | **Experimental.** SwiftUI port, not yet verified on a device |
+| iOS (16+) | [`ios/`](ios) | **Experimental.** Built and tested on a physical iPhone |
 
 ## Features
 
@@ -40,7 +40,7 @@ Feature details differ by platform. See [iOS parity](docs/ios/PARITY.md) and [de
 desktop/build/install/securecrypt/bin/securecrypt
 ```
 
-**iOS:** the Swift package can be tested on a platform with Swift installed. Installing the app on a physical device is not currently documented or verified in this repository.
+**iOS:** the Swift package can be tested on a platform with Swift installed. The app has been built and tested on a physical iPhone.
 
 **iOS core tests:**
 
@@ -64,7 +64,7 @@ docs/       Format specification, threat model, proofs, test vectors
 
 - The SCF5 design has pen-and-paper reductions, TLA+ and Tamarin models, known-answer vectors and an independent Python decryptor. These cover the design and the core, **not** the whole application.
 - The app layers (UI, key storage, platform adapters) are much less verified than the core.
-- The iOS app layer has no recorded successful test. Earlier iOS core tests ran on Linux with a different `swift-crypto` version than the one now pinned.
+- The Android and iOS apps have been built and tested on physical devices. File exchange between Android and iOS has been tested successfully with no known interoperability issues.
 - Steganography is **not** resistant to statistical analysis and is not a substitute for encryption.
 - A lost password or key cannot be recovered.
 

@@ -11,10 +11,11 @@
 | Parser robustness | limits in the spec, header-fuzzing tests (6000 mutations) | tested only |
 
 ## NOT verified in the delivered build
-* **No APK was built and no Android code was compiled or run** (no Android SDK/Gradle/Maven access in the build environment). The `:app` adapters (`Scf5Bridge.kt`) and the Gradle wiring are unverified source.
 * The Argon2id/X25519/Ed25519 **BouncyCastle adapters were not executed**; the JVM tests use JDK implementations and PBKDF2.
-* The app layers now route new encryption through SCF5 (ENC2/3/4 stay readable); this wiring has not been independently verified on devices.
 * No independent cryptographic audit, no device penetration test, no side-channel analysis, no external review of the proofs.
+
+## Device verification
+The Android and iOS applications have been built and tested on physical devices. File exchange between Android and iOS was tested successfully with no known interoperability issues. This is an integration test result, not an independent security audit.
 
 ## Known limitations (carried over and still true)
 STG3 steganography is not steganographically secure (custom permutation, fixed salt, PNG/LSB); no multi-device key backup protocol; no post-quantum KEM; file length and the number/type of recipients are visible; without the signature flag there is no sender authentication; plaintext written before the final check must be treated as untrusted (use `Scf5Files`).
